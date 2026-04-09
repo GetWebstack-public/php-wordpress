@@ -1,0 +1,21 @@
+{
+  "name": "php-wordpress",
+  "version": "1.0.0",
+  "services": [
+    {
+      "name": "php-wordpress",
+      "path": ".",
+      "port": 80,
+      "dockerfile": ".gws/Dockerfile",
+      "manifests": ".gws"
+    }
+  ],
+  "provision": {
+    "environments": {
+      "dev": {
+        "type": "k3d",
+        "default": true
+      }
+    }
+  }
+}
