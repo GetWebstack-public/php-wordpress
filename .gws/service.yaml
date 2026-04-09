@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: php-wordpress
+  namespace: php-wordpress
+  labels:
+    app: php-wordpress
+spec:
+  type: ClusterIP
+  selector:
+    app: php-wordpress
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http

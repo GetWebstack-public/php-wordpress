@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-wordpress
+  namespace: php-wordpress
+  labels:
+    app: php-wordpress
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: php-wordpress
+  template:
+    metadata:
+      labels:
+        app: php-wordpress
+    spec:
+      containers:
+      - name: php-wordpress
+        image: php-wordpress
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+      restartPolicy: Always
