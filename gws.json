@@ -1,6 +1,9 @@
 {
   "name": "php-wordpress",
   "version": "1.0.0",
+  "registry": {
+    "mode": "local"
+  },
   "services": [
     {
       "name": "php-wordpress",
